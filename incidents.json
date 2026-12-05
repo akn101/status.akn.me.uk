@@ -4,25 +4,25 @@
       "incidentId": "EchelonAPI-2026-12-04T07:45:00.000Z",
       "date": "2026-12-04",
       "startTime": "2026-12-04T07:45:00.000Z",
-      "endTime": "2026-12-05T04:32:00.000Z",
-      "title": "EchelonAPI Extended Outage",
-      "description": "EchelonAPI (https://api.akn.me.uk) has been inaccessible for approximately 21 hours since 2026-12-04 07:45:00 GMT.",
+      "endTime": "2026-12-05T13:46:00.000Z",
+      "title": "EchelonAPI Multi-Day Outage",
+      "description": "EchelonAPI (https://api.akn.me.uk) has been offline for 1 days since 2026-12-04 07:45:00 GMT.",
       "service": "EchelonAPI",
       "url": "https://api.akn.me.uk",
       "status": "investigating",
-      "eta": "2026-12-06T04:32:20.574Z"
+      "eta": "2026-12-06T13:46:56.244Z"
     },
     {
       "incidentId": "Letters-2026-12-04T07:45:00.000Z",
       "date": "2026-12-04",
       "startTime": "2026-12-04T07:45:00.000Z",
-      "endTime": "2026-12-05T04:31:00.000Z",
-      "title": "Letters Extended Outage",
-      "description": "Letters (https://letters.akn.me.uk) has been inaccessible for approximately 21 hours since 2026-12-04 07:45:00 GMT.",
+      "endTime": "2026-12-05T13:46:00.000Z",
+      "title": "Letters Multi-Day Outage",
+      "description": "Letters (https://letters.akn.me.uk) has been offline for 1 days since 2026-12-04 07:45:00 GMT.",
       "service": "Letters",
       "url": "https://letters.akn.me.uk",
       "status": "investigating",
-      "eta": "2026-12-06T04:32:20.584Z"
+      "eta": "2026-12-06T13:46:56.256Z"
     }
   ],
   "resolved": [
