@@ -1,5 +1,6 @@
 {
-  "active": [
+  "active": [],
+  "resolved": [
     {
       "incidentId": "EchelonAPI-2026-12-04T07:45:00.000Z",
       "date": "2026-12-04",
@@ -9,8 +10,7 @@
       "description": "EchelonAPI (https://api.akn.me.uk) has been offline for 2 days since 2026-12-04 07:45:00 GMT.",
       "service": "EchelonAPI",
       "url": "https://api.akn.me.uk",
-      "status": "investigating",
-      "eta": "2026-12-07T10:56:20.775Z"
+      "resolved": "2026-12-06 10:56:00 GMT - Service restored"
     },
     {
       "incidentId": "Letters-2026-12-04T07:45:00.000Z",
@@ -21,11 +21,8 @@
       "description": "Letters (https://letters.akn.me.uk) has been offline for 2 days since 2026-12-04 07:45:00 GMT.",
       "service": "Letters",
       "url": "https://letters.akn.me.uk",
-      "status": "investigating",
-      "eta": "2026-12-07T10:56:20.782Z"
-    }
-  ],
-  "resolved": [
+      "resolved": "2026-12-06 10:55:00 GMT - Service restored"
+    },
     {
       "incidentId": "Thoughts-2026-11-14T20:05:00.000Z",
       "date": "2026-11-14",
