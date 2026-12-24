@@ -17,7 +17,7 @@
     "group": "Web & Publishing"
   },
   "StatusPage": {
-    "name": "CheckMate",
+    "name": "Checkmate",
     "group": "Web & Publishing"
   },
   "Startpage": {
@@ -50,7 +50,7 @@
     "group": "Web & Publishing"
   },
   "Pico": {
-    "name": "Piwigo",
+    "name": "Pico",
     "group": "Web & Publishing"
   },
   "aknID": {
@@ -70,7 +70,7 @@
     "group": "Platform & Infrastructure"
   },
   "LifeAPI": {
-    "name": "Life API & MCP",
+    "name": "aknLife",
     "group": "Platform & Infrastructure",
     "displayUrl": "https://life.akn.me.uk"
   },
