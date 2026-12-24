@@ -225,6 +225,14 @@ footer a {
   }
 }
 
+.statusContainer.compact {
+  padding: 14px 24px;
+}
+
+.statusContainer.compact .statusSubtitle {
+  margin-bottom: 0;
+}
+
 .statusStreamContainer {
   display: flex;
   justify-content: space-between;

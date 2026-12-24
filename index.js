@@ -20,12 +20,6 @@ async function fetchReportData(key, url, meta = {}) {
 }
 
 function constructStatusStream(key, url, uptimeData, meta = {}) {
-  let streamContainer = templatize("statusStreamContainerTemplate");
-  for (var ii = maxDays - 1; ii >= 0; ii--) {
-    let line = constructStatusLine(key, ii, uptimeData[ii]);
-    streamContainer.appendChild(line);
-  }
-
   const lastSet = uptimeData[0];
   const color = getColor(lastSet);
   const displayName = meta.name || key;
@@ -52,7 +46,25 @@ function constructStatusStream(key, url, uptimeData, meta = {}) {
     }
   }
 
-  container.appendChild(streamContainer);
+  let hasIncidentInWindow = false;
+  for (var jj = 0; jj < maxDays; jj++) {
+    if (uptimeData[jj] != null && uptimeData[jj] < 1) {
+      hasIncidentInWindow = true;
+      break;
+    }
+  }
+
+  if (hasIncidentInWindow) {
+    let streamContainer = templatize("statusStreamContainerTemplate");
+    for (var ii = maxDays - 1; ii >= 0; ii--) {
+      let line = constructStatusLine(key, ii, uptimeData[ii]);
+      streamContainer.appendChild(line);
+    }
+    container.appendChild(streamContainer);
+  } else {
+    container.classList.add("compact");
+  }
+
   return container;
 }
 
