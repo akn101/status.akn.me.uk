@@ -109,7 +109,8 @@
   },
   "SlateECHWeb": {
     "name": "Slate for ECH (Web)",
-    "group": "AKN Systems"
+    "group": "AKN Systems",
+    "displayUrl": "https://slate.ech.akn.org.uk"
   },
   "SlateECHAPI": {
     "name": "Slate for ECH (API)",
