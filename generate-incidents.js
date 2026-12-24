@@ -6,7 +6,17 @@ const path = require('path');
 const LOGS_DIR = './logs';
 const INCIDENTS_FILE = './incidents.json';
 const URLS_FILE = './urls.cfg';
+const SERVICES_FILE = './services.json';
 const MIN_OUTAGE_DURATION = 2; // Minimum consecutive failures to count as incident
+
+// Read optional service metadata (display name and public URL)
+function getServiceMeta() {
+  try {
+    return JSON.parse(fs.readFileSync(SERVICES_FILE, 'utf-8'));
+  } catch {
+    return {};
+  }
+}
 
 // Services to exclude from incident generation
 const EXCLUDED_SERVICES = ['worldclock', 'google', 'hn', 'reddit', 'statsig'];
@@ -121,6 +131,7 @@ function generateIncidentDescription(serviceName, outage, url) {
 // Main function
 function generateIncidents() {
   const serviceUrls = getServiceUrls();
+  const serviceMeta = getServiceMeta();
   const allIncidents = {
     active: [],
     resolved: []
@@ -139,7 +150,9 @@ function generateIncidents() {
 
   logFiles.forEach(logFile => {
     const serviceName = logFile.replace('_report.log', '');
-    const url = serviceUrls[serviceName] || 'Unknown URL';
+    const meta = serviceMeta[serviceName] || {};
+    const displayName = meta.name || serviceName;
+    const url = meta.displayUrl || serviceUrls[serviceName] || 'Unknown URL';
     const logPath = path.join(LOGS_DIR, logFile);
 
     console.log(`Processing ${serviceName}...`);
@@ -160,8 +173,8 @@ function generateIncidents() {
         date: formatDate(outage.startTime),
         startTime: outage.startTime.toISOString(),
         endTime: outage.endTime.toISOString(),
-        title: generateIncidentTitle(serviceName, outage),
-        description: generateIncidentDescription(serviceName, outage, url),
+        title: generateIncidentTitle(displayName, outage),
+        description: generateIncidentDescription(displayName, outage, url),
         service: serviceName,
         url: url
       };

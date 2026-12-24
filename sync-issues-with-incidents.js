@@ -181,6 +181,18 @@ function getIssueFallbackKey(issue) {
   return service ? `${service}::${title}` : title;
 }
 
+function isAriaManaged(issue) {
+  return Array.isArray(issue?.labels) && issue.labels.some(label => {
+    const name = typeof label === 'string' ? label : label?.name;
+    return name === 'aria-managed' || name === 'manual';
+  });
+}
+
+function getIssueService(issue) {
+  const serviceMatch = issue.body?.match(/### Service\s*\n\s*(.+)/);
+  return serviceMatch ? serviceMatch[1].trim() : '';
+}
+
 // Main sync function
 async function syncIssuesWithIncidents() {
   try {
@@ -195,6 +207,7 @@ async function syncIssuesWithIncidents() {
     const closedIssuesMap = new Map();
     const openIssuesFallback = new Map();
     const closedIssuesFallback = new Map();
+    const openManagedByService = new Map();
 
     existingIssues.open.forEach(issue => {
       const key = getIssueIncidentKey(issue);
@@ -202,6 +215,12 @@ async function syncIssuesWithIncidents() {
         openIssuesMap.set(key, issue);
       } else {
         openIssuesFallback.set(getIssueFallbackKey(issue), issue);
+      }
+      if (isAriaManaged(issue)) {
+        const svc = getIssueService(issue);
+        if (svc) {
+          openManagedByService.set(svc.toLowerCase(), issue);
+        }
       }
     });
 
@@ -225,18 +244,29 @@ async function syncIssuesWithIncidents() {
       const existingClosed = closedIssuesMap.get(key);
       const fallbackOpen = existingOpen ? null : openIssuesFallback.get(fallbackKey);
       const fallbackClosed = existingClosed ? null : closedIssuesFallback.get(fallbackKey);
+      const managedOpen = incident.service
+        ? openManagedByService.get(incident.service.toLowerCase())
+        : null;
 
       if (existingOpen || fallbackOpen) {
         const issue = existingOpen || fallbackOpen;
-        // Update existing open issue
-        await updateIssue(issue.number, incident);
+        if (isAriaManaged(issue)) {
+          console.log(`  ↺ Skipping update for Aria-managed open issue #${issue.number}`);
+        } else {
+          await updateIssue(issue.number, incident);
+        }
         if (existingOpen) openIssuesMap.delete(key);
         if (fallbackOpen) openIssuesFallback.delete(fallbackKey);
+      } else if (managedOpen) {
+        console.log(`  ↺ Active incident already covered by Aria-managed issue #${managedOpen.number} (${incident.service})`);
       } else if (existingClosed || fallbackClosed) {
         const issue = existingClosed || fallbackClosed;
-        // Reopen closed issue (service went down again)
-        await reopenIssue(issue.number);
-        await updateIssue(issue.number, incident);
+        if (isAriaManaged(issue)) {
+          console.log(`  ↺ Skipping reopen for Aria-managed closed issue #${issue.number}`);
+        } else {
+          await reopenIssue(issue.number);
+          await updateIssue(issue.number, incident);
+        }
         if (existingClosed) closedIssuesMap.delete(key);
         if (fallbackClosed) closedIssuesFallback.delete(fallbackKey);
       } else {
@@ -261,14 +291,21 @@ async function syncIssuesWithIncidents() {
 
       if (existingOpen || fallbackOpen) {
         const issue = existingOpen || fallbackOpen;
-        // Close the open issue
-        await closeIssue(issue.number, incident.resolved);
-        console.log(`  ✓ Closed issue #${issue.number}: ${issue.html_url}`);
+        if (isAriaManaged(issue)) {
+          console.log(`  ↺ Leaving Aria-managed open issue #${issue.number} to Aria`);
+        } else {
+          await closeIssue(issue.number, incident.resolved);
+          console.log(`  ✓ Closed issue #${issue.number}: ${issue.html_url}`);
+        }
         if (existingOpen) openIssuesMap.delete(key);
         if (fallbackOpen) openIssuesFallback.delete(fallbackKey);
       } else if (existingClosed || fallbackClosed) {
         const issue = existingClosed || fallbackClosed;
-        await updateIssueBody(issue.number, incident);
+        if (isAriaManaged(issue)) {
+          console.log(`  ↺ Skipping body overwrite for Aria-managed closed issue #${issue.number}`);
+        } else {
+          await updateIssueBody(issue.number, incident);
+        }
         if (existingClosed) closedIssuesMap.delete(key);
         if (fallbackClosed) closedIssuesFallback.delete(fallbackKey);
       } else {
@@ -285,8 +322,12 @@ async function syncIssuesWithIncidents() {
 
     // Close any remaining open issues that are no longer active
     if (openIssuesMap.size > 0) {
-      console.log(`\nClosing ${openIssuesMap.size} stale issue(s)...`);
+      console.log(`\nChecking ${openIssuesMap.size} remaining open issue(s)...`);
       for (const [key, issue] of openIssuesMap) {
+        if (isAriaManaged(issue)) {
+          console.log(`  ↺ Preserving Aria-managed open issue #${issue.number}`);
+          continue;
+        }
         await closeIssue(issue.number, 'Service has recovered');
         console.log(`  ✓ Closed stale issue #${issue.number}`);
         await new Promise(resolve => setTimeout(resolve, 500));

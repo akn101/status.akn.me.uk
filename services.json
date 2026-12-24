@@ -1,139 +1,131 @@
 {
   "Halcyon": {
     "name": "Halcyon",
-    "group": "Personal & Web"
-  },
-  "Letters": {
-    "name": "Letters",
-    "group": "Personal & Web"
-  },
-  "Thoughts": {
-    "name": "Thoughts",
-    "group": "Personal & Web"
-  },
-  "Iris": {
-    "name": "Iris",
-    "group": "Personal & Web"
-  },
-  "Startpage": {
-    "name": "Startpage",
-    "group": "Personal & Web"
-  },
-  "ShortLinks": {
-    "name": "Short Links",
-    "group": "Personal & Web"
-  },
-  "StatusPage": {
-    "name": "Status Page",
-    "group": "Personal & Web"
-  },
-  "Docs": {
-    "name": "Docs",
-    "group": "Personal & Web"
-  },
-  "DocsOrg": {
-    "name": "Docs (akn.org.uk)",
-    "group": "Personal & Web"
-  },
-  "Dockside": {
-    "name": "Dockside",
-    "group": "Personal & Web"
-  },
-  "Pico": {
-    "name": "Piwigo (Pico)",
-    "group": "Personal & Web"
-  },
-  "aknID": {
-    "name": "akn.id",
-    "group": "Life OS & Infrastructure"
-  },
-  "Zitadel": {
-    "name": "Zitadel SSO",
-    "group": "Life OS & Infrastructure"
-  },
-  "Aria": {
-    "name": "Aria (OpenClaw)",
-    "group": "Life OS & Infrastructure"
-  },
-  "LifeAPI": {
-    "name": "Life API & Shared Brain MCP",
-    "group": "Life OS & Infrastructure",
-    "displayUrl": "https://life.akn.me.uk"
-  },
-  "Bonds": {
-    "name": "Bonds (PRM)",
-    "group": "Life OS & Infrastructure"
-  },
-  "BondsAlias": {
-    "name": "Bonds (Alias)",
-    "group": "Life OS & Infrastructure"
-  },
-  "PBX": {
-    "name": "akn Telephony Services",
-    "group": "Life OS & Infrastructure"
-  },
-  "Nextcloud": {
-    "name": "Nextcloud",
-    "group": "Life OS & Infrastructure"
-  },
-  "Navidrome": {
-    "name": "Navidrome",
-    "group": "Life OS & Infrastructure"
-  },
-  "Dawarich": {
-    "name": "Dawarich (Colocate)",
-    "group": "Life OS & Infrastructure"
-  },
-  "DNSLog": {
-    "name": "DNS Log",
-    "group": "Life OS & Infrastructure",
-    "displayUrl": "https://dns.akn.me.uk"
-  },
-  "EchelonAPI": {
-    "name": "AKN API",
-    "group": "Life OS & Infrastructure"
-  },
-  "Coolify": {
-    "name": "Coolify",
-    "group": "Life OS & Infrastructure"
+    "group": "Web & Publishing"
   },
   "AKN": {
     "name": "AKN",
-    "group": "AKN Systems",
+    "group": "Web & Publishing",
     "displayUrl": "https://akn.org.uk"
+  },
+  "Docs": {
+    "name": "Docs",
+    "group": "Web & Publishing"
+  },
+  "DocsOrg": {
+    "name": "Docs (akn.org.uk)",
+    "group": "Web & Publishing"
+  },
+  "StatusPage": {
+    "name": "CheckMate",
+    "group": "Web & Publishing"
+  },
+  "Startpage": {
+    "name": "Startpage",
+    "group": "Web & Publishing"
+  },
+  "Letters": {
+    "name": "Letters",
+    "group": "Web & Publishing"
+  },
+  "Thoughts": {
+    "name": "Thoughts",
+    "group": "Web & Publishing"
+  },
+  "Iris": {
+    "name": "Iris",
+    "group": "Web & Publishing"
+  },
+  "ShortLinks": {
+    "name": "Short Links",
+    "group": "Web & Publishing"
   },
   "AKNShortLinks": {
     "name": "AKN Short Links",
-    "group": "AKN Systems",
+    "group": "Web & Publishing",
     "displayUrl": "https://go.akn.org.uk"
+  },
+  "Dockside": {
+    "name": "Dockside",
+    "group": "Web & Publishing"
+  },
+  "Pico": {
+    "name": "Piwigo",
+    "group": "Web & Publishing"
+  },
+  "aknID": {
+    "name": "akn.id",
+    "group": "Platform & Infrastructure"
+  },
+  "Zitadel": {
+    "name": "Zitadel SSO",
+    "group": "Platform & Infrastructure"
+  },
+  "EchelonAPI": {
+    "name": "AKN API",
+    "group": "Platform & Infrastructure"
+  },
+  "Aria": {
+    "name": "Aria",
+    "group": "Platform & Infrastructure"
+  },
+  "LifeAPI": {
+    "name": "Life API & MCP",
+    "group": "Platform & Infrastructure",
+    "displayUrl": "https://life.akn.me.uk"
+  },
+  "Bonds": {
+    "name": "Bonds",
+    "group": "Platform & Infrastructure"
+  },
+  "PBX": {
+    "name": "aknPBX",
+    "group": "Platform & Infrastructure"
+  },
+  "Nextcloud": {
+    "name": "Casanova",
+    "group": "Platform & Infrastructure"
+  },
+  "Navidrome": {
+    "name": "Navidrome",
+    "group": "Platform & Infrastructure"
+  },
+  "Dawarich": {
+    "name": "Dawarich",
+    "group": "Platform & Infrastructure"
+  },
+  "DNSLog": {
+    "name": "aknDNS",
+    "group": "Platform & Infrastructure",
+    "displayUrl": "https://dns.akn.me.uk"
+  },
+  "CommercialGitHubRunners": {
+    "name": "Commercial GitHub Actions Runners",
+    "group": "Platform & Infrastructure",
+    "displayUrl": "vps.akn.me.uk · 6 runners"
   },
   "SlateECHWeb": {
     "name": "Slate for ECH (Web)",
-    "group": "AKN Systems",
+    "group": "EC Healthcare",
     "displayUrl": "https://slate.ech.akn.org.uk"
   },
   "SlateECHAPI": {
     "name": "Slate for ECH (API)",
-    "group": "AKN Systems",
+    "group": "EC Healthcare",
     "displayUrl": "https://api.ech.akn.org.uk"
   },
   "SlateECHWhatsAppRelay": {
     "name": "Slate for ECH WhatsApp Relay",
-    "group": "AKN Systems",
+    "group": "EC Healthcare",
     "displayUrl": "https://wa-relay.ech.akn.org.uk"
   },
   "SlateGaodi": {
     "name": "Slate for Gaodi (Ultrachat)",
-    "group": "AKN Systems"
+    "group": "Gaodi"
   },
   "SlateGaodiBiSHENG": {
     "name": "Slate for Gaodi BiSHENG",
-    "group": "AKN Systems"
-  },
-  "CommercialGitHubRunners": {
-    "name": "Commercial GitHub Actions Runners",
-    "group": "AKN Systems",
-    "displayUrl": "vps.akn.me.uk · 6 runners"
+    "group": "Gaodi"
   },
   "Agora": {
     "name": "Agora Refugee Support",

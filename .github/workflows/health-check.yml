@@ -45,6 +45,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node sync-issues-with-incidents.js
 
+      - name: Sync Incidents from GitHub Issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node sync-incidents-from-issues.js
+
       - name: Commit Changes
         run: |
           git config --local user.email "action@github.com"

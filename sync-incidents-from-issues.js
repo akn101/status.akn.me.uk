@@ -5,18 +5,34 @@ const fs = require('fs');
 
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
 const REPO_OWNER = process.env.GITHUB_REPOSITORY?.split('/')[0] || 'akn101';
-const REPO_NAME = process.env.GITHUB_REPOSITORY?.split('/')[1] || 'statuspage';
+const REPO_NAME = process.env.GITHUB_REPOSITORY?.split('/')[1] || 'status.akn.me.uk';
 const INCIDENTS_FILE = './incidents.json';
 const URLS_FILE = './urls.cfg';
+const SERVICES_FILE = './services.json';
 
-// Read service URLs
+// Read service metadata (display names and public URLs)
+function getServiceMeta() {
+  try {
+    return JSON.parse(fs.readFileSync(SERVICES_FILE, 'utf-8'));
+  } catch {
+    return {};
+  }
+}
+
+// Read service URLs (prefers public displayUrl from services.json)
 function getServiceUrls() {
   const urlsContent = fs.readFileSync(URLS_FILE, 'utf-8');
+  const serviceMeta = getServiceMeta();
   const urls = {};
-  urlsContent.split('\n').forEach(line => {
-    const [key, url] = line.split('=');
+  urlsContent.split('\n').forEach(rawLine => {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) return;
+    const eqIndex = line.indexOf('=');
+    if (eqIndex === -1) return;
+    const key = line.slice(0, eqIndex).trim();
+    const url = line.slice(eqIndex + 1).trim();
     if (key && url) {
-      urls[key.trim()] = url.trim();
+      urls[key] = serviceMeta[key]?.displayUrl || url;
     }
   });
   return urls;
@@ -115,7 +131,7 @@ function cleanResolution(text) {
 }
 
 // Convert issue to incident format
-function issueToIncident(issue, serviceUrls) {
+function issueToIncident(issue, serviceUrls, serviceMeta = {}) {
   const parsed = parseIssueBody(issue.body);
   const createdDate = new Date(issue.created_at);
 
@@ -127,6 +143,8 @@ function issueToIncident(issue, serviceUrls) {
     }
   }
 
+  const meta = parsed.service ? (serviceMeta[parsed.service] || {}) : {};
+  const displayService = meta.name || parsed.service;
   const startTime = parsed.startTime || createdDate.toISOString();
   const incidentId = parsed.incidentId || `${parsed.service}-${startTime}`;
   const incident = {
@@ -135,8 +153,8 @@ function issueToIncident(issue, serviceUrls) {
     startTime,
     title: issue.title.replace(/^\[INCIDENT\]\s*/i, '').trim(),
     description: parsed.description || issue.title,
-    service: parsed.service,
-    url: serviceUrls[parsed.service] || null,
+    service: displayService,
+    url: meta.displayUrl || serviceUrls[parsed.service] || null,
     issueNumber: issue.number,
     issueUrl: issue.html_url
   };
@@ -174,11 +192,12 @@ async function syncIncidents() {
     const issues = await fetchIssues();
     console.log(`Found ${issues.length} incident issue(s)`);
 
+    const serviceMeta = getServiceMeta();
     const serviceUrls = getServiceUrls();
     const bestByKey = new Map();
 
     issues.forEach(issue => {
-      const incident = issueToIncident(issue, serviceUrls);
+      const incident = issueToIncident(issue, serviceUrls, serviceMeta);
       const key = incident.incidentId || `${incident.service}-${incident.startTime || incident.date}`;
       const existing = bestByKey.get(key);
       if (!existing) {
