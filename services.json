@@ -58,7 +58,7 @@
     "group": "Platform & Infrastructure"
   },
   "Zitadel": {
-    "name": "Zitadel SSO",
+    "name": "aknAuth",
     "group": "Platform & Infrastructure"
   },
   "EchelonAPI": {
@@ -87,11 +87,11 @@
     "group": "Platform & Infrastructure"
   },
   "Navidrome": {
-    "name": "Navidrome",
+    "name": "Casanova Music",
     "group": "Platform & Infrastructure"
   },
   "Dawarich": {
-    "name": "Dawarich",
+    "name": "Colocate",
     "group": "Platform & Infrastructure"
   },
   "DNSLog": {
