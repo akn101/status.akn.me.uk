@@ -13,12 +13,24 @@ URLSARRAY=()
 
 urlsConfig="./urls.cfg"
 echo "Reading $urlsConfig"
-while read -r line
+while IFS= read -r line || [[ -n "$line" ]]
 do
-  echo "  $line"
-  IFS='=' read -ra TOKENS <<< "$line"
-  KEYSARRAY+=(${TOKENS[0]})
-  URLSARRAY+=(${TOKENS[1]})
+  line="${line%$'\r'}"
+  if [[ -z "$line" || "$line" == \#* ]]; then
+    continue
+  fi
+  key="${line%%=*}"
+  url="${line#*=}"
+  key="${key#"${key%%[![:space:]]*}"}"
+  key="${key%"${key##*[![:space:]]}"}"
+  url="${url#"${url%%[![:space:]]*}"}"
+  url="${url%"${url##*[![:space:]]}"}"
+  if [[ -z "$key" || -z "$url" ]]; then
+    continue
+  fi
+  echo "  $key=$url"
+  KEYSARRAY+=("$key")
+  URLSARRAY+=("$url")
 done < "$urlsConfig"
 
 echo "***********************"
@@ -32,10 +44,10 @@ do
   url="${URLSARRAY[index]}"
   echo "  $key=$url"
 
-  for i in 1 2 3 4; 
+  for i in 1 2 3 4;
   do
-    response=$(curl --connect-timeout 5 --max-time 10 --write-out '%{http_code}' --silent --output /dev/null $url)
-    if [ "$response" -eq 200 ] || [ "$response" -eq 202 ] || [ "$response" -eq 301 ] || [ "$response" -eq 302 ] || [ "$response" -eq 307 ]; then
+    response=$(curl --connect-timeout 5 --max-time 10 --write-out '%{http_code}' --silent --output /dev/null "$url" || true)
+    if [[ "$response" =~ ^[0-9]+$ ]] && { [ "$response" -eq 200 ] || [ "$response" -eq 202 ] || [ "$response" -eq 204 ] || [ "$response" -eq 301 ] || [ "$response" -eq 302 ] || [ "$response" -eq 303 ] || [ "$response" -eq 307 ] || [ "$response" -eq 308 ]; }; then
       result="success"
     else
       result="failed"
@@ -48,9 +60,9 @@ do
   dateTime=$(date +'%Y-%m-%d %H:%M')
   if [[ $commit == true ]]
   then
-    echo $dateTime, $result >> "logs/${key}_report.log"
+    echo "$dateTime, $result" >> "logs/${key}_report.log"
     # By default we keep 2000 last log entries.  Feel free to modify this to meet your needs.
-    echo "$(tail -2000 logs/${key}_report.log)" > "logs/${key}_report.log"
+    echo "$(tail -2000 "logs/${key}_report.log")" > "logs/${key}_report.log"
   else
     echo "    $dateTime, $result"
   fi

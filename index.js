@@ -3,7 +3,7 @@ let incidentCache = null;
 let incidentCacheTime = 0;
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
-async function genReportLog(container, key, url) {
+async function fetchReportData(key, url, meta = {}) {
   try {
     const response = await fetch("logs/" + key + "_report.log");
     let statusLines = "";
@@ -12,17 +12,14 @@ async function genReportLog(container, key, url) {
     }
 
     const normalized = normalizeData(statusLines);
-    const statusStream = constructStatusStream(key, url, normalized);
-    container.appendChild(statusStream);
+    return { key, url, meta, normalized };
   } catch (error) {
     console.error(`Failed to load report for ${key}:`, error);
-    // Create a fallback status display
-    const statusStream = constructStatusStream(key, url, { upTime: "--%" });
-    container.appendChild(statusStream);
+    return { key, url, meta, normalized: { upTime: "--%" } };
   }
 }
 
-function constructStatusStream(key, url, uptimeData) {
+function constructStatusStream(key, url, uptimeData, meta = {}) {
   let streamContainer = templatize("statusStreamContainerTemplate");
   for (var ii = maxDays - 1; ii >= 0; ii--) {
     let line = constructStatusLine(key, ii, uptimeData[ii]);
@@ -31,14 +28,29 @@ function constructStatusStream(key, url, uptimeData) {
 
   const lastSet = uptimeData[0];
   const color = getColor(lastSet);
+  const displayName = meta.name || key;
+  const displayUrl = meta.displayUrl || url;
 
   const container = templatize("statusContainerTemplate", {
-    title: key,
-    url: url,
+    title: displayName,
+    url: displayUrl,
     color: color,
     status: getStatusText(color),
     upTime: uptimeData.upTime,
   });
+
+  const urlContainer = container.querySelector(".sectionUrl");
+  if (urlContainer) {
+    urlContainer.textContent = "";
+    if (typeof displayUrl === "string" && /^https?:\/\//i.test(displayUrl)) {
+      const link = document.createElement("a");
+      link.href = displayUrl;
+      link.textContent = displayUrl;
+      urlContainer.appendChild(link);
+    } else {
+      urlContainer.textContent = displayUrl;
+    }
+  }
 
   container.appendChild(streamContainer);
   return container;
@@ -247,19 +259,68 @@ function hideTooltip() {
 
 async function genAllReports() {
   const loadingIndicator = document.getElementById("loadingIndicator");
+  const reportsRoot = document.getElementById("reports");
 
   try {
-    const response = await fetch("urls.cfg");
-    const configText = await response.text();
-    const configLines = configText.split("\n");
+    const [configRes, servicesRes] = await Promise.all([
+      fetch("urls.cfg"),
+      fetch("services.json").catch(() => null),
+    ]);
+    const configText = await configRes.text();
+    let servicesMeta = {};
+    if (servicesRes && servicesRes.ok) {
+      try {
+        servicesMeta = await servicesRes.json();
+      } catch (e) {
+        console.error("Failed to parse services.json:", e);
+      }
+    }
 
-    // Use Promise.all to fetch all reports in parallel for better performance
-    const reportPromises = configLines
-      .map(line => line.split("="))
-      .filter(([key, url]) => key && url)
-      .map(([key, url]) => genReportLog(document.getElementById("reports"), key, url));
+    const entries = configText
+      .split("\n")
+      .map(line => line.trim())
+      .filter(line => line && !line.startsWith("#"))
+      .map(line => {
+        const eqIndex = line.indexOf("=");
+        if (eqIndex === -1) return null;
+        const key = line.slice(0, eqIndex).trim();
+        const url = line.slice(eqIndex + 1).trim();
+        return key && url ? { key, url, meta: servicesMeta[key] || {} } : null;
+      })
+      .filter(Boolean);
 
-    await Promise.all(reportPromises);
+    const results = await Promise.all(
+      entries.map(({ key, url, meta }) => fetchReportData(key, url, meta))
+    );
+
+    const groupOrder = [];
+    const grouped = new Map();
+    for (const item of results) {
+      const groupName = item.meta.group || "Services";
+      if (!grouped.has(groupName)) {
+        grouped.set(groupName, []);
+        groupOrder.push(groupName);
+      }
+      grouped.get(groupName).push(item);
+    }
+
+    reportsRoot.innerHTML = "";
+    for (const groupName of groupOrder) {
+      const section = create("section", "serviceGroup");
+      const heading = create("h3", "groupHeading");
+      heading.textContent = groupName;
+      const grid = create("div", "groupGrid");
+
+      for (const item of grouped.get(groupName)) {
+        grid.appendChild(
+          constructStatusStream(item.key, item.url, item.normalized, item.meta)
+        );
+      }
+
+      section.appendChild(heading);
+      section.appendChild(grid);
+      reportsRoot.appendChild(section);
+    }
   } finally {
     // Hide loading indicator after reports are loaded
     if (loadingIndicator) {
@@ -277,9 +338,7 @@ async function genIncidentReport() {
     return;
   }
 
-  const response = await fetch(
-    "https://raw.githubusercontent.com/akn101/statuspage/main/incidents.json"
-  );
+  const response = await fetch("incidents.json");
   if (response.ok) {
     const json = await response.json();
     incidentCache = json;

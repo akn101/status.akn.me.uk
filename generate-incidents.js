@@ -15,10 +15,15 @@ const EXCLUDED_SERVICES = ['worldclock', 'google', 'hn', 'reddit', 'statsig'];
 function getServiceUrls() {
   const urlsContent = fs.readFileSync(URLS_FILE, 'utf-8');
   const urls = {};
-  urlsContent.split('\n').forEach(line => {
-    const [key, url] = line.split('=');
+  urlsContent.split('\n').forEach(rawLine => {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) return;
+    const eqIndex = line.indexOf('=');
+    if (eqIndex === -1) return;
+    const key = line.slice(0, eqIndex).trim();
+    const url = line.slice(eqIndex + 1).trim();
     if (key && url) {
-      urls[key.trim()] = url.trim();
+      urls[key] = url;
     }
   });
   return urls;
@@ -121,12 +126,13 @@ function generateIncidents() {
     resolved: []
   };
 
-  // Get all log files
+  // Get log files for currently configured services only
   const logFiles = fs.readdirSync(LOGS_DIR)
     .filter(f => f.endsWith('_report.log'))
     .filter(f => {
       const serviceName = f.replace('_report.log', '');
-      return !EXCLUDED_SERVICES.includes(serviceName.toLowerCase());
+      return Object.prototype.hasOwnProperty.call(serviceUrls, serviceName) &&
+        !EXCLUDED_SERVICES.includes(serviceName.toLowerCase());
     });
 
   console.log(`Analyzing ${logFiles.length} log files...`);

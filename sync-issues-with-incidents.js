@@ -5,7 +5,7 @@ const fs = require('fs');
 
 const GITHUB_TOKEN = process.env.INCIDENT_TOKEN || process.env.GITHUB_TOKEN;
 const REPO_OWNER = process.env.GITHUB_REPOSITORY?.split('/')[0] || 'akn101';
-const REPO_NAME = process.env.GITHUB_REPOSITORY?.split('/')[1] || 'statuspage';
+const REPO_NAME = process.env.GITHUB_REPOSITORY?.split('/')[1] || 'status.akn.me.uk';
 const INCIDENTS_FILE = './incidents.json';
 
 if (!GITHUB_TOKEN) {

@@ -154,6 +154,34 @@ footer a {
 .reportContainer {
   margin: 30px auto;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.serviceGroup {
+  width: 100%;
+  text-align: left;
+}
+
+.groupHeading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #666;
+  margin: 0 0 8px 0;
+  padding: 0 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .groupHeading {
+    color: #a8a29e;
+  }
+}
+
+.groupGrid {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 0;
@@ -697,6 +725,14 @@ footer a {
   }
 
   .reportContainer {
+    gap: 28px;
+  }
+
+  .groupHeading {
+    padding: 0 12px;
+  }
+
+  .groupGrid {
     grid-template-columns: 1fr;
   }
 
