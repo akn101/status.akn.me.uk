@@ -20,7 +20,11 @@ async function fetchReportData(key, url, meta = {}) {
 }
 
 function constructStatusStream(key, url, uptimeData, meta = {}) {
-  const lastSet = uptimeData[0];
+  const isRecentLatest =
+    uptimeData.latestVal != null &&
+    uptimeData.latestTime != null &&
+    (Date.now() - uptimeData.latestTime) < 24 * 3600 * 1000;
+  const lastSet = uptimeData[0] != null ? uptimeData[0] : (isRecentLatest ? uptimeData.latestVal : null);
   const color = getColor(lastSet);
   const displayName = meta.name || key;
   const displayUrl = meta.displayUrl || url;
@@ -181,7 +185,7 @@ function normalizeData(statusLines) {
   let relativeDateMap = {};
   const now = Date.now();
   for (const [key, val] of Object.entries(dateNormalized)) {
-    if (key == "upTime") {
+    if (key == "upTime" || key == "latestTime" || key == "latestVal") {
       continue;
     }
 
@@ -190,6 +194,8 @@ function normalizeData(statusLines) {
   }
 
   relativeDateMap.upTime = dateNormalized.upTime;
+  relativeDateMap.latestTime = dateNormalized.latestTime;
+  relativeDateMap.latestVal = dateNormalized.latestVal;
   return relativeDateMap;
 }
 
@@ -209,6 +215,8 @@ function splitRowsByDate(rows) {
   let dateValues = {};
   let sum = 0,
     count = 0;
+  let latestTime = null,
+    latestVal = null;
   for (var ii = 0; ii < rows.length; ii++) {
     const row = rows[ii];
     if (!row) {
@@ -216,7 +224,8 @@ function splitRowsByDate(rows) {
     }
 
     const [dateTimeStr, resultStr] = row.split(",", 2);
-    const dateTime = new Date(Date.parse(dateTimeStr.replace(/-/g, "/") + " GMT"));
+    const ts = Date.parse(dateTimeStr.replace(/-/g, "/") + " GMT");
+    const dateTime = new Date(ts);
     const dateStr = dateTime.toDateString();
 
     let resultArray = dateValues[dateStr];
@@ -235,11 +244,18 @@ function splitRowsByDate(rows) {
     sum += result;
     count++;
 
+    if (!Number.isNaN(ts) && (latestTime == null || ts >= latestTime)) {
+      latestTime = ts;
+      latestVal = result;
+    }
+
     resultArray.push(result);
   }
 
   const upTime = count ? ((sum / count) * 100).toFixed(2) + "%" : "--%";
   dateValues.upTime = upTime;
+  dateValues.latestTime = latestTime;
+  dateValues.latestVal = latestVal;
   return dateValues;
 }
 

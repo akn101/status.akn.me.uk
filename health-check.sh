@@ -76,7 +76,8 @@ then
   git add -A --force logs/
   if ! git diff --quiet --staged; then
     git commit -m '[Automated] Update Health Check Logs'
-    git push
+    git pull --rebase origin main
+    git push || (git pull --rebase origin main && git push)
   else
     echo "No log changes to commit."
   fi
