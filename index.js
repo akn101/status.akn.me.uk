@@ -5,7 +5,7 @@ const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
 async function fetchReportData(key, url, meta = {}) {
   try {
-    const response = await fetch("logs/" + key + "_report.log");
+    const response = await fetch("logs/" + key + "_report.log", { cache: "no-cache" });
     let statusLines = "";
     if (response.ok) {
       statusLines = await response.text();
@@ -291,8 +291,8 @@ async function genAllReports() {
 
   try {
     const [configRes, servicesRes] = await Promise.all([
-      fetch("urls.cfg"),
-      fetch("services.json").catch(() => null),
+      fetch("urls.cfg", { cache: "no-cache" }),
+      fetch("services.json", { cache: "no-cache" }).catch(() => null),
     ]);
     const configText = await configRes.text();
     let servicesMeta = {};
@@ -366,7 +366,7 @@ async function genIncidentReport() {
     return;
   }
 
-  const response = await fetch("incidents.json");
+  const response = await fetch("incidents.json", { cache: "no-cache" });
   if (response.ok) {
     const json = await response.json();
     incidentCache = json;
