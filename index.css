@@ -8,17 +8,17 @@
   --surface: #11100E;
   --surface-2: #151411;
   --ink: #F2EDE4;
-  --ink-2: #D4CEC2;
-  --muted: #A69F92;
-  --subtle: #787266;
+  --ink-2: #DDD7CC;
+  --muted: #B5AEA2;
+  --subtle: #8C867B;
   --border: rgba(242, 237, 228, 0.14);
   --accent: #FF5B12;
   --accent-ink: #1A0A02;
   --ok: #4ADE80;
   --warn: #FBBF24;
   --danger: #F87171;
-  --display-font: "Instrument Serif", Georgia, serif;
-  --sans-font: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --heading-font: "Bricolage Grotesque", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --sans-font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono-font: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -50,7 +50,7 @@ html {
 body {
   background: var(--bg);
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 400;
   font-family: var(--sans-font);
   justify-content: center;
@@ -69,10 +69,10 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--display-font);
-  font-weight: 400;
+  font-family: var(--heading-font);
+  font-weight: 600;
   color: var(--ink);
-  line-height: 1.12;
+  line-height: 1.18;
   letter-spacing: -0.02em;
 }
 button,
@@ -489,9 +489,9 @@ footer a {
   -webkit-text-fill-color: unset;
   background-clip: unset;
   margin-bottom: 24px;
-  font-family: var(--display-font);
-  font-size: 1.55rem;
-  font-weight: 400;
+  font-family: var(--heading-font);
+  font-size: 1.35rem;
+  font-weight: 600;
   color: var(--ink);
 }
 
