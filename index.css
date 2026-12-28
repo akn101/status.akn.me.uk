@@ -2,47 +2,86 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: dark;
+  --bg: #0A0A09;
+  --surface: #11100E;
+  --surface-2: #151411;
+  --ink: #F2EDE4;
+  --ink-2: #D4CEC2;
+  --muted: #A69F92;
+  --subtle: #787266;
+  --border: rgba(242, 237, 228, 0.14);
+  --accent: #FF5B12;
+  --accent-ink: #1A0A02;
+  --ok: #4ADE80;
+  --warn: #FBBF24;
+  --danger: #F87171;
+  --display-font: "Instrument Serif", Georgia, serif;
+  --sans-font: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #FAFAF7;
+    --surface: #FFFFFF;
+    --surface-2: #F3F1EB;
+    --ink: #161513;
+    --ink-2: #3D3A35;
+    --muted: #6E6A62;
+    --subtle: #9A958C;
+    --border: rgba(22, 21, 19, 0.11);
+    --accent: #EA580C;
+    --accent-ink: #FFFFFF;
+    --ok: #15803D;
+    --warn: #B45309;
+    --danger: #B91C1C;
+  }
+}
+
 html {
   height: 100%;
   display: flex;
   flex-direction: column;
 }
 body {
-  background: #fafafa;
-  color: #666;
+  background: var(--bg);
+  color: var(--ink-2);
   font-size: 14px;
   font-weight: 400;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
-    "Helvetica Neue", "Ubuntu", sans-serif;
+  font-family: var(--sans-font);
   justify-content: center;
   line-height: 1.6;
   margin: 0;
   padding: 0;
   text-align: center;
-  transition: opacity 0.3s;
+  -webkit-font-smoothing: antialiased;
+  transition: opacity 0.3s var(--ease);
   min-height: 100vh;
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    background: #1c1917;
-    color: #a8a29e;
-  }
-}
 h1,
 h2,
 h3,
 h4,
 h5,
-h6,
+h6 {
+  font-family: var(--display-font);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
 button,
 footer,
 input,
 textarea,
 .copyright,
 .button {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
-    "Helvetica Neue", "Ubuntu", sans-serif;
+  font-family: var(--sans-font);
   line-height: 125%;
 }
 
@@ -92,21 +131,21 @@ h6 {
   }
 }
 a {
-  color: #194b7d;
+  color: var(--accent);
   text-decoration: none;
 }
 
 .outlineButton,
 .button,
 button {
-  background-color: #194b7d;
+  background-color: var(--accent);
   border: none;
-  border-radius: 8px;
-  color: white;
+  border-radius: 6px;
+  color: var(--accent-ink);
   cursor: pointer;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
-  padding: 10px 16px;
+  padding: 9px 15px;
   white-space: nowrap;
 }
 
@@ -136,14 +175,14 @@ footer a {
 }
 
 .headline img {
-  filter: none;
-  width: 120px;
+  filter: invert(1);
+  width: 112px;
   height: auto;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   .headline img {
-    filter: invert(1);
+    filter: none;
   }
 }
 
@@ -165,19 +204,14 @@ footer a {
 }
 
 .groupHeading {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
+  font-family: var(--mono-font);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #666;
+  color: var(--muted);
   margin: 0 0 8px 0;
   padding: 0 24px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .groupHeading {
-    color: #a8a29e;
-  }
 }
 
 .groupGrid {
@@ -189,18 +223,18 @@ footer a {
 
 .statusContainer {
   border: none;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--border);
   border-radius: 0;
   padding: 20px 24px;
   text-align: left;
   background: transparent;
-  transition: background 0.2s ease;
+  transition: background 180ms var(--ease);
 }
 
 .statusContainer:hover {
   transform: none;
   box-shadow: none;
-  background: rgba(0, 0, 0, 0.02);
+  background: rgba(242, 237, 228, 0.03);
 }
 
 .statusContainer + .statusContainer {
@@ -208,20 +242,12 @@ footer a {
 }
 
 .statusContainer:nth-child(odd) {
-  border-right: 1px solid #e5e5e5;
+  border-right: 1px solid var(--border);
 }
 
-@media (prefers-color-scheme: dark) {
-  .statusContainer {
-    border-top: 1px solid #292524;
-  }
-
+@media (prefers-color-scheme: light) {
   .statusContainer:hover {
-    background: rgba(168, 162, 158, 0.05);
-  }
-
-  .statusContainer:nth-child(odd) {
-    border-right: 1px solid #292524;
+    background: rgba(22, 21, 19, 0.025);
   }
 }
 
@@ -259,45 +285,28 @@ footer a {
 }
 
 .sectionUrl {
-  font-size: 12px;
-  color: #999;
+  font-family: var(--mono-font);
+  font-size: 11px;
+  color: var(--subtle);
 }
 
 .sectionUrl a {
-  color: #999;
+  color: var(--subtle);
   text-decoration: none;
+  transition: color 150ms var(--ease);
 }
 
 .sectionUrl a:hover {
-  color: #666;
-}
-
-@media (prefers-color-scheme: dark) {
-  .sectionUrl {
-    color: #666;
-  }
-
-  .sectionUrl a {
-    color: #666;
-  }
-
-  .sectionUrl a:hover {
-    color: #999;
-  }
+  color: var(--accent);
 }
 
 .statusTitle {
+  font-family: var(--sans-font);
   text-transform: none;
   font-size: 14px;
   font-weight: 500;
-  letter-spacing: 0;
-  color: #000;
-}
-
-@media (prefers-color-scheme: dark) {
-  .statusTitle {
-    color: #fff;
-  }
+  letter-spacing: -0.01em;
+  color: var(--ink);
 }
 
 .statusHeader {
@@ -364,15 +373,11 @@ footer a {
 .statusUptime {
   flex: 1;
   text-align: right;
-  color: #666;
-  font-size: 12px;
+  font-family: var(--mono-font);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 11.5px;
   font-weight: 400;
-}
-
-@media (prefers-color-scheme: dark) {
-  .statusUptime {
-    color: #999;
-  }
 }
 
 .uptimeContainer {
@@ -473,15 +478,9 @@ footer a {
 
 .incidentsContainer {
   margin-top: 64px;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--border);
   padding-top: 32px;
   grid-column: 1 / -1;
-}
-
-@media (prefers-color-scheme: dark) {
-  .incidentsContainer {
-    border-top: 1px solid #292524;
-  }
 }
 
 .incidentReportsHeader {
@@ -490,31 +489,21 @@ footer a {
   -webkit-text-fill-color: unset;
   background-clip: unset;
   margin-bottom: 24px;
-  font-size: 16px;
-  font-weight: 500;
-  color: #000;
-}
-
-@media (prefers-color-scheme: dark) {
-  .incidentReportsHeader {
-    color: #fff;
-  }
+  font-family: var(--display-font);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--ink);
 }
 
 .incidentsContainer h4 {
-  color: #666;
-  font-size: 13px;
+  color: var(--muted);
+  font-family: var(--mono-font);
+  font-size: 11px;
   margin-top: 24px;
   margin-bottom: 16px;
-  text-transform: none;
-  letter-spacing: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   font-weight: 500;
-}
-
-@media (prefers-color-scheme: dark) {
-  .incidentsContainer h4 {
-    color: #a1a1a1;
-  }
 }
 
 .incidentContent {
@@ -678,14 +667,8 @@ footer a {
 
 .incidentsContainer hr {
   border: none;
-  border-top: 1px solid #e5e5e5;
+  border-top: 1px solid var(--border);
   margin: 32px 0;
-}
-
-@media (prefers-color-scheme: dark) {
-  .incidentsContainer hr {
-    border-top: 1px solid #292524;
-  }
 }
 
 .loadingIndicator {
@@ -694,36 +677,44 @@ footer a {
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
-  color: #999;
+  color: var(--muted);
+  font-family: var(--mono-font);
   font-weight: 400;
-  font-size: 13px;
+  font-size: 12px;
+  gap: 12px;
 }
 
-.spinner {
-  width: 32px;
-  height: 32px;
-  border: 2px solid #e5e5e5;
-  border-top-color: #666;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  margin-bottom: 12px;
+.progress-track {
+  width: 220px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
 }
 
-@media (prefers-color-scheme: dark) {
-  .loadingIndicator {
-    color: #78716c;
-  }
-
-  .spinner {
-    border: 2px solid #292524;
-    border-top-color: #a8a29e;
-  }
+.progress-bar-indeterminate {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--accent);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.28) 0 7px,
+    transparent 7px 14px
+  );
+  background-size: 19.8px 19.8px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(0, 0, 0, 0.18);
+  animation: aknBarberPole 650ms linear infinite;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+@keyframes aknBarberPole {
+  from { background-position: 0 0; }
+  to { background-position: 19.8px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar-indeterminate { animation: none; }
 }
 
 @media screen and (max-width: 800px) {
