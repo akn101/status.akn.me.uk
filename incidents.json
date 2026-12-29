@@ -1,5 +1,6 @@
 {
-  "active": [
+  "active": [],
+  "resolved": [
     {
       "incidentId": "SlateECHAPI-2026-12-29T04:25:19.000Z",
       "date": "2026-12-29",
@@ -10,10 +11,8 @@
       "url": "https://api.ech.akn.org.uk",
       "issueNumber": 2372,
       "issueUrl": "https://github.com/akn101/status.akn.me.uk/issues/2372",
-      "status": "investigating"
-    }
-  ],
-  "resolved": [
+      "resolved": "2026-12-29 05:24:46 GMT - Re-check confirms the public health endpoint is responding with HTTP 200. The earlier probe timeout was transient; no action was needed and the service is externally managed."
+    },
     {
       "incidentId": "Letters-2026-12-04T07:45:00.000Z",
       "date": "2026-12-04",
