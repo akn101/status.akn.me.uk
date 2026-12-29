@@ -1,5 +1,18 @@
 {
-  "active": [],
+  "active": [
+    {
+      "incidentId": "SlateECHAPI-2026-12-29T04:25:19.000Z",
+      "date": "2026-12-29",
+      "startTime": "2026-12-29T04:25:19.000Z",
+      "title": "Slate for ECH API health check failing",
+      "description": "The public health endpoint at https://api.ech.akn.org.uk/health is not responding to external checks (timed out during probing). The Slate for ECH web app and WhatsApp relay are unaffected. The API is externally managed, so no automated action has been taken.\n\n---\n\n*Managed by Aria outage watch*\n\nStarted: 2026-12-29T04:25:19.000Z\nService URL: https://api.ech.akn.org.uk",
+      "service": "Slate for ECH (API)",
+      "url": "https://api.ech.akn.org.uk",
+      "issueNumber": 2372,
+      "issueUrl": "https://github.com/akn101/status.akn.me.uk/issues/2372",
+      "status": "investigating"
+    }
+  ],
   "resolved": [
     {
       "incidentId": "Letters-2026-12-04T07:45:00.000Z",
@@ -1175,18 +1188,6 @@
       "url": "https://etonstem.com",
       "issueNumber": 2273,
       "issueUrl": "https://github.com/akn101/status.akn.me.uk/issues/2273",
-      "resolved": "2026-05-14 05:34:00 GMT - Service restored"
-    },
-    {
-      "incidentId": "EtonSTEM-2026-05-07T01:24:00.000Z",
-      "date": "2026-05-07",
-      "startTime": "2026-05-07T01:24:00.000Z",
-      "title": "EtonSTEM Multi-Day Outage",
-      "description": "EtonSTEM (https://etonstem.com) has been offline for 7 days since 2026-05-07 01:24:00 GMT.",
-      "service": "EtonSTEM",
-      "url": "https://etonstem.com",
-      "issueNumber": 2272,
-      "issueUrl": "https://github.com/akn101/status.akn.me.uk/issues/2272",
       "resolved": "2026-05-14 05:34:00 GMT - Service restored"
     },
     {
